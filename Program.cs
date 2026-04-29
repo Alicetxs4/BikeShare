@@ -11,7 +11,7 @@ namespace BikeShareSP
         static void Main(string[] args)
         {
             Console.WriteLine("=== BikeShare SP - Sistema de Gestão (Versão Alpha) ===");
-            
+
             bool emExecucao = true;
             while (emExecucao)
             {
@@ -34,9 +34,32 @@ namespace BikeShareSP
                         Console.WriteLine("Funcionalidade em desenvolvimento...");
                         break;
                     case "3":
-                        // TODO: Implementar Lógica de Aluguel conforme [REQ-03] da UC4
-                        Console.WriteLine("Funcionalidade em desenvolvimento...");
+                        Console.WriteLine("---Realizar Aluguel---");
+                        Console.Write("Digite o nome da bicicleta: ");
+                        //Ler o que foi digitado e salvar na variavel
+                        string bikeBusca = Console.ReadLine();
+                        //Criar a variavel para controla se a bike foi encontrada
+                        //Começar como "false" (não encontrada) até provar o contrario
+                        bool encontrada = false;
+                        //Percorre a lista da bicicleta até o final (Count)
+                        for (int i = 0; i < bicicletas.Count; i++)
+                        {
+                            //Compara o nome de cada bike da lista com a do usuario
+                            if (bicicletas[i] == bikeBusca)
+                            {
+                                bicicletas.RemoveAt(i);
+                                Console.WriteLine("\nBicicleta alugada com sucesso!");
+                                encontrada = true;
+                                break;
+                            }
+                        }
+
+                        if (!encontrada)
+                        {
+                            Console.WriteLine("Erro: bicicleta não encontrada!");
+                        }
                         break;
+
                     case "0":
                         emExecucao = false;
                         break;
